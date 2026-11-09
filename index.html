@@ -72,15 +72,16 @@ img.frame{z-index:4;user-select:none;-webkit-user-drag:none}
 .w-en{width:min(100%,1200px);margin:0;font-family:var(--ruqaa);font-weight:400;font-size:clamp(2rem,8vw,6.5rem);line-height:1.45;color:var(--sage)}
 .w-div{width:min(220px,50vw);height:auto;display:block}
 .w-sub{margin:0;font:clamp(.7rem,1.9vw,.85rem)/1.6 var(--kufi);letter-spacing:.28em;text-transform:uppercase;color:rgba(83,110,110,.8)}
-.hint{position:absolute;z-index:5;left:50%;bottom:calc(100*var(--lvh) - 100*var(--svh) + 46px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  display:grid;justify-items:center;gap:8px;font:11px/1 var(--kufi);letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
+.hint{position:fixed;z-index:50;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:grid;justify-items:center;gap:8px;font:11px/1 var(--kufi);letter-spacing:.3em;text-transform:uppercase;color:var(--sage);
+  transition:opacity .35s ease,visibility .35s ease}
 .hint-label{padding:.45em .75em;border:1px solid rgba(184,137,58,.45);border-radius:999px;background:rgba(253,252,238,.94);color:var(--deep);box-shadow:0 4px 16px rgba(47,70,70,.12);letter-spacing:.2em}
 .hint .mouse{position:relative;width:18px;height:29px;border:1px solid var(--gold);border-radius:999px;background:rgba(253,252,238,.65)}
 .hint .mouse:after{position:absolute;top:5px;left:50%;width:3px;height:5px;border-radius:999px;background:var(--gold);content:"";transform:translateX(-50%);animation:scroll-cue 1.35s ease-in-out infinite}
+.hint.dismissed{opacity:0;visibility:hidden}
 @keyframes scroll-cue{0%{transform:translate(-50%,0);opacity:0}20%{opacity:1}75%{transform:translate(-50%,10px);opacity:1}100%{transform:translate(-50%,10px);opacity:0}}
 .static .welcome .ch,.static .welcome .rest{opacity:1}
 .static .scene{height:auto;min-height:100vh}
-.static .hint{display:none}
 
 /* ---------- Family reveal ---------- */
 .fam{position:relative;height:calc(100*var(--lvh));overflow:hidden;background:var(--cream)}
@@ -202,8 +203,8 @@ footer{padding:26px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align
     <svg class="w-div rest" viewBox="0 0 220 24" aria-hidden="true"><line x1="0" y1="12" x2="86" y2="12" stroke="#d6a64a" stroke-width="1.2"/><line x1="134" y1="12" x2="220" y2="12" stroke="#d6a64a" stroke-width="1.2"/><rect x="99" y="1" width="22" height="22" fill="none" stroke="#b8893a" stroke-width="1.4"/><rect x="99" y="1" width="22" height="22" fill="none" stroke="#b8893a" stroke-width="1.4" transform="rotate(45 110 12)"/></svg>
     <p class="w-sub rest">The doors are open. Please, come in.</p>
   </section>
-  <div class="hint" id="hint"><span class="hint-label">Scroll to explore</span><span class="mouse" aria-hidden="true"></span></div>
 </main>
+<div class="hint" id="hint"><span class="hint-label">Please scroll slowly</span><span class="mouse" aria-hidden="true"></span></div>
 
 <!-- 2 · BLESSING -->
 <section class="sec" id="blessing">
@@ -226,7 +227,7 @@ footer{padding:26px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align
     <div class="card" id="c-bride">
       <p class="lbl">The Bride</p>
       <p class="of">Daughter of</p>
-      <p class="par"><span data-k="brideFather"></span> &amp; <span data-k="brideMother"></span></p>
+      <p class="par"><span data-k="brideMother"></span> &amp; <span data-k="brideFather"></span></p>
       <p class="nm" data-k="brideName"></p>
     </div>
     <div class="card plain" id="c-intro">
@@ -240,7 +241,7 @@ footer{padding:26px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align
     <div class="card" id="c-groom">
       <p class="lbl">The Groom</p>
       <p class="of">Son of</p>
-      <p class="par"><span data-k="groomFather"></span> &amp; <span data-k="groomMother"></span></p>
+      <p class="par"><span data-k="groomMother"></span> &amp; <span data-k="groomFather"></span></p>
       <p class="nm" data-k="groomName"></p>
     </div>
   </div>
@@ -351,8 +352,8 @@ footer{padding:26px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align
 <script>
 /* ================= EDIT YOUR DETAILS HERE ================= */
 var CONFIG = {
-  brideName:'Namira Kalyani', brideFather:'Mr. Amin Kalyani', brideMother:'Mrs. Nargis Kalyani',
-  groomName:'Raihan Qureshi', groomFather:'Mr. Naeem Qureshi', groomMother:'Mrs. Sehnaaz Qureshi',
+  brideName:'Namira Kalyani', brideFather:'Mr. Amin Kalyani', brideMother:'Mrs. Nargis',
+  groomName:'Raihan Qureshi', groomFather:'Mr. Naeem Qureshi', groomMother:'Mrs. Sehnaaz',
   grandfather:'Mehboob Kalyani', grandmother:'Hanifa Kalyani',
   complimentsA:'Naumaan Kalyani & Almira Kalyani', complimentsB:'Kalyani & Family',
   eventDate:'2026-12-17',                       // yyyy-mm-dd
@@ -430,6 +431,29 @@ var CONFIG = {
   h1.textContent = ''; h1.setAttribute('aria-label', word);
   chars.forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; h1.appendChild(s); });
 
+  var hint = $('#hint'), blessing = $('#blessing');
+  function dismissHint() {
+    hint.classList.add('dismissed');
+    hint.setAttribute('aria-hidden', 'true');
+  }
+  if ('IntersectionObserver' in window) {
+    var blessingObserver = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { dismissHint(); blessingObserver.disconnect(); }
+    });
+    blessingObserver.observe(blessing);
+  } else {
+    function checkBlessing() {
+      if (blessing.getBoundingClientRect().top <= window.innerHeight) {
+        dismissHint();
+        removeEventListener('scroll', checkBlessing);
+        removeEventListener('resize', checkBlessing);
+      }
+    }
+    addEventListener('scroll', checkBlessing, { passive: true });
+    addEventListener('resize', checkBlessing);
+    checkBlessing();
+  }
+
   if (!window.gsap || !window.ScrollTrigger) { root.classList.add('static'); return; }
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -465,7 +489,6 @@ var CONFIG = {
   });
   gate
     .to(stage, { scale: function () { return baseScale() * APPROACH; }, ease: 'power1.inOut', duration: 3.2 }, 0)
-    .to('#hint', { opacity: 0, duration: 0.6 }, 0)
     .to(L, { rotationY: 100, ease: 'power2.inOut', duration: 4.4 }, 4)
     .to(R, { rotationY: -100, ease: 'power2.inOut', duration: 4.4 }, 4)
     .to('.leaf i', { filter: 'brightness(0.95)', duration: 4.4 }, 4)
