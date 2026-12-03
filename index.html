@@ -2,6 +2,8 @@
 <html lang="en" class="is-loading">
 <head>
 <meta charset="utf-8">
+<script>/* /wedding-invitation/ → /wedding-invitation, so relative assets/ paths keep working */
+if (location.pathname.length > 1 && /\/$/.test(location.pathname)) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fdfcee">
 <meta name="build" content="v4">
@@ -367,11 +369,39 @@ var CONFIG = {
   audio:'assets/nasheed.mp3',                   // put your nasheed file here; empty disables music
   photos:{grandfather:'assets/grandfather.jpg', grandmother:'assets/grandmother.jpg'}
 };
+
+/* ============ OTHER PAGES (picked from the URL) ============
+   /                     → the invitation above, unchanged
+   /wedding-invitation   → CONFIG + the overrides below
+   Any CONFIG key can be overridden. `hide` removes sections by id:
+   scene (doors), blessing, fam (family photo), quote, date, venue, dawat, request, memory, compliments, soon, bye
+   For local testing without a server rewrite, ?page=wedding-invitation works too. */
+var PAGES = {
+  'wedding-invitation': {
+    title: 'Wedding Invitation',
+    hide: []
+  }
+};
 /* ========================================================== */
 (function () {
   console.log('Nikkah invitation build v4');
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // which page: ?page=slug wins, otherwise the last part of the path (/wedding-invitation)
+  var slug = new URLSearchParams(location.search).get('page') ||
+    location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+  var PAGE = Object.prototype.hasOwnProperty.call(PAGES, slug) ? PAGES[slug] : null;
+  if (PAGE) {
+    Object.keys(PAGE).forEach(function (k) { if (k !== 'hide') CONFIG[k] = PAGE[k]; });
+    (PAGE.hide || []).forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.remove();
+      if (id === 'scene') $('#hint').remove();
+      if (id === 'venue') $('#mapDlg').remove();
+    });
+    if (PAGE.title) document.title = PAGE.title;
+    root.setAttribute('data-page', slug);   // lets CSS target a page: html[data-page="wedding-invitation"] .x {…}
+  }
 
   // fill text
   document.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = CONFIG[el.getAttribute('data-k')] || ''; });
@@ -381,7 +411,7 @@ var CONFIG = {
   });
   var mapsQ = encodeURIComponent(CONFIG.mapsQuery);
   var mapsWeb = CONFIG.mapsUrl || ('https://www.google.com/maps/search/?api=1&query=' + mapsQ);
-  $('#mapframe').src = CONFIG.mapsEmbedUrl || ('https://www.google.com/maps?q=' + mapsQ + '&output=embed');
+  if ($('#mapframe')) $('#mapframe').src = CONFIG.mapsEmbedUrl || ('https://www.google.com/maps?q=' + mapsQ + '&output=embed');
 
   /* ---------- Loader ---------- */
   var famImg = $('#famImg');
@@ -392,9 +422,10 @@ var CONFIG = {
     document.fonts.load('italic 600 1em "Cormorant Garamond"'), document.fonts.load('600 1em "Reem Kufi"')
   ]).then(function () { return document.fonts.ready; }).catch(function () {}) : Promise.resolve();
   var winLoad = new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', r); });
-  var famReady = new Promise(function (r) { if (famImg.complete) r(); else { famImg.onload = r; famImg.onerror = r; } }).then(function () { return decode(famImg); });
+  var famReady = !famImg ? Promise.resolve() : new Promise(function (r) { if (famImg.complete) r(); else { famImg.onload = r; famImg.onerror = r; } }).then(function () { return decode(famImg); });
   var timeout = new Promise(function (r) { setTimeout(r, 9000); });
-  var ready = Promise.race([Promise.all([fontsReady, winLoad, famReady, loadImg('assets/gate-frame.webp'), loadImg('assets/leaf-l.webp'), loadImg('assets/leaf-r.webp')]), timeout]);
+  var gateReady = !$('#scene') ? [] : [loadImg('assets/gate-frame.webp'), loadImg('assets/leaf-l.webp'), loadImg('assets/leaf-r.webp')];
+  var ready = Promise.race([Promise.all([fontsReady, winLoad, famReady].concat(gateReady)), timeout]);
 
   var bgm = $('#bgm'), snd = $('#snd'), audioOK = false;
   if (CONFIG.audio) {
@@ -422,6 +453,7 @@ var CONFIG = {
   });
 
   /* ---------- Gate letters ---------- */
+  if ($('#scene')) {
   var h1 = $('.w-en'), word = h1.textContent.trim();
   var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ar', { granularity: 'grapheme' }) : null;
   var chars = seg ? Array.from(seg.segment(word), function (p) { return p.segment; }) : [];
@@ -431,7 +463,7 @@ var CONFIG = {
   h1.textContent = ''; h1.setAttribute('aria-label', word);
   chars.forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; h1.appendChild(s); });
 
-  var hint = $('#hint'), blessing = $('#blessing');
+  var hint = $('#hint'), blessing = hint.nextElementSibling;   // first section after the doors
   function dismissHint() {
     hint.classList.add('dismissed');
     hint.setAttribute('aria-hidden', 'true');
@@ -453,6 +485,7 @@ var CONFIG = {
     addEventListener('resize', checkBlessing);
     checkBlessing();
   }
+  }
 
   if (!window.gsap || !window.ScrollTrigger) { root.classList.add('static'); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -468,6 +501,7 @@ var CONFIG = {
   }
 
   /* ---------- Gate timeline ---------- */
+  if ($('#scene')) {
   var scene = $('#scene'), stage = $('.stage'), L = $('.leaf--l'), R = $('.leaf--r');
   var letters = document.querySelectorAll('.welcome .ch'), rest = document.querySelectorAll('.welcome .rest');
   var shown = false, APPROACH = 95 / 75, DOOR_Y = 0.6036, REVEAL_AT = 11.5;
@@ -498,9 +532,11 @@ var CONFIG = {
     .to(stage, { opacity: 0, ease: 'power1.in', duration: 1.4 }, 9.7)
     .to('.veil', { opacity: 1, duration: 1.5 }, 9.5)
     .to({}, { duration: 1.8 }, 11.2);   // welcome text appears only after the doors have fully faded
+  }
 
   /* ---------- Family reveal: whole scene → bride → whole → groom → whole ---------- */
   var fam = $('#fam'), cam = $('#cam');
+  if (fam) {
   var FOCUS = {
     portrait:  { fx: [0.69, 0.32], fy: [0.72, 0.70], extra: 1.1 },
     landscape: { fx: [0.57, 0.44], fy: [0.70, 0.68], extra: 1.35 }
@@ -563,6 +599,7 @@ var CONFIG = {
     .to({}, { duration: 1.2 }, 13.5);
   ScrollTrigger.addEventListener('refreshInit', function () { gsap.set(cam, whole()); });
   famImg.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
 
   /* ---------- Scroll reveals ---------- */
   gsap.utils.toArray('.rv').forEach(function (el) {
@@ -570,7 +607,9 @@ var CONFIG = {
   });
 
   /* ---------- Scratch card ---------- */
-  var cv = $('#sc'), ctx = cv.getContext('2d'), revealed = false, drawing = false, moves = 0;
+  var cv = $('#sc');
+  if (cv) {
+  var ctx = cv.getContext('2d'), revealed = false, drawing = false, moves = 0;
   function paintFoil() {
     var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
@@ -618,9 +657,11 @@ var CONFIG = {
       'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + n, 'LOCATION:' + CONFIG.mapsQuery, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'nikkah-invitation.ics'; a.click();
   });
+  }
 
   /* ---------- Map chooser ---------- */
   var dlg = $('#mapDlg');
+  if (dlg) {
   $('#openMap').addEventListener('click', function () { dlg.showModal ? dlg.showModal() : window.open(mapsWeb, '_blank'); });
   $('#mX').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -633,9 +674,10 @@ var CONFIG = {
     document.addEventListener('visibilitychange', function once() { clearTimeout(t); document.removeEventListener('visibilitychange', once); });
     location.href = ios ? 'comgooglemaps://?q=' + mapsQ : 'geo:0,0?q=' + mapsQ;
   });
+  }
 
   /* ---------- RSVP ---------- */
-  if (CONFIG.whatsapp) {
+  if (CONFIG.whatsapp && $('#rsvp')) {
     var a = $('#rsvp'); a.hidden = false;
     a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Assalamu Alaikum, I will, in shaa Allah, attend the Nikkah on ' + CONFIG.dateLong + '.');
   }
