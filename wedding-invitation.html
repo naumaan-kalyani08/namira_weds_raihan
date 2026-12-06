@@ -8,10 +8,12 @@
 <meta property="og:title" content="Your passport to our Nikkah — Namira &amp; Raihan">
 <meta property="og:description" content="You are cleared for boarding. 17 December 2026 · Kabir Farm, Ahmedabad.">
 <meta property="og:image" content="assets/RN.png">
-<link rel="icon" type="image/png" href="./assets/RN.png">
+<link rel="icon" type="image/webp" href="./assets/RN.webp">
+<link rel="preload" as="image" href="assets/RN.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;600&family=Reem+Kufi:wght@400;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;600&family=Reem+Kufi:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><style>#loader{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;600&family=Reem+Kufi:wght@400;600&display=swap"></noscript>
 <style>
 :root{
   --cream:#fdfcee; --blush:#efe3d6; --sage:#536e6e; --deep:#2f4646; --leather:#24403d; --night:#1d3431;
@@ -163,7 +165,7 @@ button{font:inherit;color:inherit}
 .st text{font-family:var(--kufi);font-weight:600;fill:currentColor;text-anchor:middle}
 .st .mono{font-family:var(--mono)}
 .st .ar-t{font-family:var(--display);font-weight:700}
-.s-nikkah{--ink:var(--ink-green);width:34cqw;right:-3cqw;top:-7cqw}
+.s-nikkah{--ink:var(--ink-green);width:30cqw;right:-6cqw;top:-11cqw}
 .s-arrive{--ink:var(--ink-blue);position:relative;width:40cqw}
 .s-dawat{--ink:var(--ink-red);width:40cqw;right:-2cqw;bottom:-12cqw}
 .s-seal{--ink:var(--ink-gold);width:27cqw;right:6cqw;bottom:9cqw}
@@ -193,8 +195,6 @@ button{font:inherit;color:inherit}
 .b-row.lbl span{font-size:9.5px}.b-row.lbl{letter-spacing:.2em;color:rgba(244,210,122,.55);padding-bottom:2px}
 .flaps{display:inline-flex;gap:2px;flex-wrap:nowrap}
 .fl{display:inline-grid;place-items:center;width:1.12em;height:1.5em;border-radius:3px;background:linear-gradient(#2b3332 49%,#0d1211 50%,#252d2c 51%);color:#f4d27a;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.6)}
-.fl.flip{animation:flap .22s ease-in}
-@keyframes flap{from{transform:rotateX(-90deg);filter:brightness(.6)}}
 .st-on{color:#8fe3a8}
 .count{display:grid;justify-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,210,122,.2)}
 .count .eyebrow{color:rgba(244,210,122,.75)}
@@ -287,6 +287,13 @@ footer .big{margin:0;font:italic 600 clamp(1.6rem,6vw,2.2rem)/1.2 var(--serif)}
 footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text-transform:uppercase;opacity:.65}
 .rv{opacity:0;transform:translateY(24px)}
 
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(110% 70% at 50% 40%,#fffdf4,#f5eddc 62%,#e9dcc3);transition:opacity .8s ease,visibility .8s}
+#loader img{width:132px;animation:breathe 2.4s ease-in-out infinite}
+#loader span{font:600 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#536e6e}
+#loader.done{opacity:0;visibility:hidden}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.8}}
+
 /* no-GSAP fallback: pages simply stack */
 .static .story{height:auto;overflow:visible}
 .static .inner{position:relative;height:auto}
@@ -298,6 +305,8 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><img src="assets/RN.webp" alt=""><span>Preparing your invitation</span></div>
+<script>setTimeout(function () { var l = document.getElementById('loader'); if (l) l.classList.add('done'); }, 4000);</script>
 
 <svg class="sprite" aria-hidden="true">
   <defs>
@@ -383,7 +392,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
             <div class="pg-head"><span>Visas</span><span class="ar" lang="ur" dir="rtl">ویزا</span></div>
             <div class="visa-wrap">
               <div class="visa" style="--c1:#9b2c3c;--c2:#6b2430">
-                <div class="band"><span>VISA</span><img src="assets/RN.png" alt=""></div>
+                <div class="band"><span>VISA</span><img src="assets/RN.webp" alt=""></div>
                 <div class="v-body">
                   <div class="v-top"><b>Entry visa · Dawat</b><small>No. NKH-0002</small></div>
                   <div class="v-grid">
@@ -428,7 +437,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
             <div class="pg-head"><span>Visas</span><span class="ar" lang="ur" dir="rtl">ویزا</span></div>
             <div class="visa-wrap">
               <div class="visa" style="--c1:#1f6b55;--c2:#2f4646">
-                <div class="band"><span>VISA</span><img src="assets/RN.png" alt=""></div>
+                <div class="band"><span>VISA</span><img src="assets/RN.webp" alt=""></div>
                 <div class="v-body">
                   <div class="v-top"><b>Entry visa · Nikkah</b><small>No. NKH-0001</small></div>
                   <div class="v-grid">
@@ -488,7 +497,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
               <div class="f"><i>Passport No.</i><b data-k="passportNo"></b></div>
             </div>
             <div class="dp-main">
-              <div class="dp-photo"><img src="assets/RN.png" alt="R and N monogram"></div>
+              <div class="dp-photo"><img src="assets/RN.webp" alt="R and N monogram"></div>
               <div class="dp-fields">
                 <div class="f"><i>Bride · دلہن</i><b data-k="brideName"></b></div>
                 <div class="f"><i>Groom · دولہا</i><b data-k="groomName"></b></div>
@@ -496,7 +505,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
                 <div class="f"><i>Time</i><b data-k="nikkahTime"></b></div>
               </div>
             </div>
-            <img class="ghost-photo" src="assets/RN.png" alt="">
+            <img class="ghost-photo" src="assets/RN.webp" alt="">
             <div class="dp-rows">
               <div class="f"><i>Place of Nikkah</i><b><span data-k="venueName"></span>, <span data-k="city"></span></b></div>
               <div class="two">
@@ -525,7 +534,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
         <div class="leaf">
           <div class="face fr front" aria-label="Passport cover">
             <div><p class="c-top foil">Nikkah</p><p class="c-ur foil" lang="ur" dir="rtl">نکاح نامہ</p></div>
-            <img class="c-crest" src="assets/RN.png" alt="">
+            <img class="c-crest" src="assets/RN.webp" fetchpriority="high" alt="">
             <div>
               <p class="c-title foil">Passport to Forever</p>
               <p class="c-sub foil">Namira · Raihan</p>
@@ -580,7 +589,7 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
     <div class="bp" id="bp">
       <div class="bp-main">
         <div class="bp-band">
-          <div class="air"><img src="assets/RN.png" alt=""><b>HUMRAAH AIR</b><span class="ar" lang="ur" dir="rtl">ہمراہ</span></div>
+          <div class="air"><img src="assets/RN.webp" alt=""><b>HUMRAAH AIR</b><span class="ar" lang="ur" dir="rtl">ہمراہ</span></div>
           <small>Boarding pass · First class</small>
         </div>
         <div class="route">
@@ -628,9 +637,9 @@ footer small{margin-top:20px;font:11px/1.6 var(--kufi);letter-spacing:.22em;text
   <p class="eyebrow rv">Destination</p>
   <h2 class="rv">Greetings from Ahmedabad</h2>
   <div class="postcard" id="postcard">
-    <iframe id="map" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe id="map" title="Venue map" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="pc-body">
-      <div class="postage"><div><img src="assets/RN.png" alt=""><small>17·12·26</small></div></div>
+      <div class="postage"><div><img src="assets/RN.webp" alt=""><small>17·12·26</small></div></div>
       <svg class="postmark" viewBox="0 0 160 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="35" cy="35" r="30"/><path d="M70 18q15-8 30 0t30 0t30 0M70 35q15-8 30 0t30 0t30 0M70 52q15-8 30 0t30 0t30 0"/></g><text x="35" y="39" font-size="10" fill="currentColor" text-anchor="middle" font-family="IBM Plex Mono">AMD</text></svg>
       <h3 data-k="venueName"></h3>
       <p class="addr" data-k="venueAddress"></p>
@@ -713,7 +722,12 @@ var CONFIG = {
   var mq = encodeURIComponent(CONFIG.mapsQuery);
   var mapsWeb = CONFIG.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + mq;
   $('#dir').href = $('#dir2').href = mapsWeb;
-  $('#map').src = 'https://www.google.com/maps?q=' + mq + '&output=embed';
+  (function lazyMap() {   // the map is the slowest thing on the page: fetch it only when the postcard is close
+    var map = $('#map'), url = 'https://www.google.com/maps?q=' + mq + '&output=embed';
+    if (!('IntersectionObserver' in window)) { map.src = url; return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { map.src = url; io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(map);
+  })();
   if (CONFIG.whatsapp) {
     var msg = 'Assalamu Alaikum! ' + (guest || 'I') + ' will attend the Nikkah of ' + CONFIG.brideName.split(' ')[0] + ' & ' +
       CONFIG.groomName.split(' ')[0] + ' on ' + CONFIG.dateCode + ', In shaa Allah.';
@@ -752,11 +766,10 @@ var CONFIG = {
       var target = text[i] === ' ' ? ' ' : text[i];
       if (fl.textContent === target) return;
       var spins = scramble && !reduce ? 4 + Math.floor(Math.random() * 9) : 0;
-      (function step() {
-        fl.classList.remove('flip'); void fl.offsetWidth;
+      (function step() {   // Web Animations: no forced layout per flap
         fl.textContent = spins-- > 0 ? CH[Math.floor(Math.random() * CH.length)] : target;
-        if (!reduce) fl.classList.add('flip');
-        if (spins >= 0) setTimeout(step, 70);
+        if (!reduce && fl.animate) fl.animate([{ transform: 'rotateX(-90deg)', filter: 'brightness(.6)' }, { transform: 'none', filter: 'none' }], { duration: 200, easing: 'ease-in' });
+        if (spins >= 0) setTimeout(step, 75);
       })();
     });
   }
@@ -781,7 +794,7 @@ var CONFIG = {
   }
 
   /* ---------- no GSAP → simple stacked pages ---------- */
-  if (!window.gsap) { root.classList.add('static'); startBoard(); return; }
+  if (!window.gsap) { root.classList.add('static'); $('#loader').classList.add('done'); startBoard(); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   /* ================= THE STORYBOOK TIMELINE =================
@@ -868,6 +881,26 @@ var CONFIG = {
   function unlock() { locked = false; root.classList.remove('hold'); if (lenis) lenis.start(); }
   lock();
 
+  // reveal once the fonts and the cover art are in (but never later than 2.5s after the page starts loading)
+  var ready = false;
+  function reveal() { if (ready) return; ready = true; $('#loader').classList.add('done'); ScrollTrigger.refresh(); }
+  var crest = $('.c-crest');
+  function cssIn() {   // the font stylesheet is loaded asynchronously, so wait until it is applied
+    return new Promise(function (r) {
+      (function poll(n) {
+        var on = Array.prototype.some.call(document.styleSheets, function (x) { return x.href && x.href.indexOf('fonts.googleapis') > -1; });
+        if (on || n > 80) r(); else setTimeout(function () { poll(n + 1); }, 50);
+      })(0);
+    });
+  }
+  Promise.race([
+    Promise.all([
+      cssIn().then(function () { return document.fonts && Promise.all([document.fonts.load('italic 600 1em "Cormorant Garamond"'), document.fonts.load('600 1em "Reem Kufi"'), document.fonts.load('400 1em Amiri')]); }).catch(function () {}),
+      crest.decode ? crest.decode().catch(function () {}) : 0
+    ]),
+    new Promise(function (r) { setTimeout(r, Math.max(300, 2500 - performance.now())); })   // fonts may still swap in afterwards
+  ]).then(reveal);
+
   var dotsBox = $('#dots'), nextBtn = $('#next'), prevBtn = $('#prev');
   caps.forEach(function (c, i) {
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Chapter ' + (i + 1));
@@ -895,7 +928,7 @@ var CONFIG = {
     });
   }
   function step(dir) {
-    if (playing) return;
+    if (playing || !ready) return;
     if (dir > 0 && cur === LAST) { release(); return; }
     goTo(cur + dir);
   }
