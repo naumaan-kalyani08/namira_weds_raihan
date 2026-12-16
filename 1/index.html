@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b3d2e">
-<title>Mehendi &amp; Dholki Night</title>
-<meta property="og:title" content="You are invited — Mehendi &amp; Dholki Night">
+<meta name="theme-color" content="#a85c0a">
+<title>Haldi, Mehendi &amp; Dholki Nights</title>
+<meta property="og:title" content="You are invited — Haldi, Mehendi &amp; Dholki Nights">
 <meta property="og:description" content="Wednesday, 16 December 2026 · After 10:00 PM">
 <link rel="icon" type="image/png" href="/assets/RN.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,10 +89,39 @@ main:focus{outline:none}
 .henna{position:absolute;width:min(70vw,300px);color:var(--gold);opacity:.16;pointer-events:none;z-index:0}
 .henna.a{left:-90px;bottom:-60px}.henna.b{right:-90px;top:25%;transform:rotate(25deg)}
 
-/* ---------- Bridge ---------- */
-.bridge{height:clamp(110px,20vh,180px);background:linear-gradient(180deg,var(--em-deep) 0%,#5b3a3a 45%,var(--rose) 80%,var(--cream) 100%);position:relative}
-.bridge:after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;
-  background:radial-gradient(circle at 12px 0,var(--mag) 11px,transparent 12px) 0 0/24px 20px repeat-x}
+/* ---------- Haldi ---------- */
+#haldi{min-height:100svh;background:
+  radial-gradient(80% 55% at 50% 0%,#ffe783 0%,transparent 72%),
+  linear-gradient(160deg,#f8c64b 0%,#efad28 48%,#d98a18 100%);color:#60391c}
+#haldi .eyebrow{color:#8f4e12}
+#haldi .title{color:#8c4b0d;text-shadow:0 2px 18px rgba(255,244,184,.7)}
+#haldi .night{color:#613a1c}
+#haldi .detail{--line:rgba(133,75,18,.24);--lab:#8c4b0d;background:rgba(255,249,221,.68);border:1px solid rgba(133,75,18,.35);box-shadow:0 14px 36px rgba(117,65,10,.12)}
+.haldi-sun{position:absolute;z-index:0;left:50%;top:50%;width:min(78vw,440px);aspect-ratio:1;translate:-50% -50%;border:1px solid rgba(255,248,203,.58);border-radius:50%;
+  background:repeating-conic-gradient(from 7deg,rgba(255,249,202,.13) 0deg 2deg,transparent 2deg 15deg);
+  mask-image:radial-gradient(circle,#000 38%,transparent 72%);pointer-events:none}
+.haldi-flower{position:absolute;z-index:1;width:clamp(78px,17vw,150px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#a8510d 0 8%,transparent 9%),
+  radial-gradient(ellipse at 50% 8%,#fff0a1 0 12%,transparent 13%),
+  radial-gradient(ellipse at 92% 50%,#ffe77d 0 12%,transparent 13%),
+  radial-gradient(ellipse at 50% 92%,#fff0a1 0 12%,transparent 13%),
+  radial-gradient(ellipse at 8% 50%,#ffe77d 0 12%,transparent 13%),
+  radial-gradient(ellipse at 21% 21%,#f8d45d 0 12%,transparent 13%),
+  radial-gradient(ellipse at 79% 21%,#f8d45d 0 12%,transparent 13%),
+  radial-gradient(ellipse at 79% 79%,#f8d45d 0 12%,transparent 13%),
+  radial-gradient(ellipse at 21% 79%,#f8d45d 0 12%,transparent 13%);
+  filter:drop-shadow(0 8px 10px rgba(117,65,10,.16));pointer-events:none}
+.haldi-flower.one{left:5%;bottom:8%}.haldi-flower.two{right:5%;top:13%;width:clamp(58px,12vw,106px)}
+.haldi-petals{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 12% 30%,#fff0a1 0 3px,transparent 4px),radial-gradient(ellipse at 86% 63%,#fff0a1 0 3px,transparent 4px),radial-gradient(ellipse at 77% 17%,#ffe77d 0 2px,transparent 3px),radial-gradient(ellipse at 24% 76%,#ffe77d 0 2px,transparent 3px);
+  background-size:150px 140px,190px 160px,120px 130px,170px 180px}
+
+/* ---------- Bridges ---------- */
+.bridge{height:clamp(90px,16vh,140px);position:relative}
+.bridge:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;
+  background:radial-gradient(circle at 12px 0,var(--bridge-dot) 10px,transparent 11px) 0 0/24px 18px repeat-x}
+.haldi-bridge{--bridge-dot:#17694f;background:linear-gradient(180deg,#d98a18 0%,#dcae36 32%,#0b3d2e 100%)}
+.mehendi-bridge{--bridge-dot:var(--mag);background:linear-gradient(180deg,var(--em-deep) 0%,#5b3a3a 45%,var(--rose) 80%,var(--cream) 100%)}
 
 /* ---------- Dholki ---------- */
 #dholki{background:radial-gradient(80% 50% at 50% 100%,#fbd9e4 0%,transparent 70%),var(--cream);color:var(--ink);padding-top:clamp(70px,12vh,110px)}
@@ -150,7 +179,7 @@ footer{background:var(--mag-deep);color:var(--rose);text-align:center;padding:26
   <p class="pre">You are invited</p>
   <button class="env" id="envBtn" type="button" aria-label="Open the invitation">
     <span class="back"></span>
-    <span class="letter"><span><b data-k="shortNames"></b><span>Mehendi &amp; Dholki</span></span></span>
+    <span class="letter"><span><b data-k="shortNames"></b><span>Haldi · Mehendi · Dholki</span></span></span>
     <span class="front"></span>
     <span class="flap"></span>
     <span class="seal" aria-hidden="true">RN</span>
@@ -160,7 +189,28 @@ footer{background:var(--mag-deep);color:var(--rose);text-align:center;padding:26
 
 <main id="main" tabindex="-1">
 
-  <!-- 2 · MEHENDI -->
+  <!-- 2 · HALDI -->
+  <section class="sec" id="haldi" aria-labelledby="haldiTitle">
+    <div class="haldi-sun" aria-hidden="true"></div>
+    <div class="haldi-petals" aria-hidden="true"></div>
+    <span class="haldi-flower one" aria-hidden="true"></span>
+    <span class="haldi-flower two" aria-hidden="true"></span>
+    <p class="eyebrow rv" style="margin-top:clamp(54px,11vh,96px)">A joyful celebration of love</p>
+    <h1 class="title rv" id="haldiTitle">Haldi</h1>
+    <p class="night rv">Ceremony</p>
+    <svg class="orn rv" style="color:#8c4b0d" aria-hidden="true"><use href="#rule"/></svg>
+    <p class="names rv"><small>Celebrating</small><span data-k="groom"></span> &amp; <span data-k="bride"></span></p>
+    <dl class="detail rv">
+      <div><dt>Date</dt><dd data-k="haldiDate"></dd></div>
+      <div><dt>Time</dt><dd data-k="haldiTime"></dd></div>
+      <div><dt>Venue</dt><dd data-k="haldiVenue"></dd></div>
+    </dl>
+    <p class="cue rv" style="margin-top:24px;color:#75420f"><span>Mehendi Night follows</span><i></i></p>
+  </section>
+
+  <div class="bridge haldi-bridge" aria-hidden="true"></div>
+
+  <!-- 3 · MEHENDI -->
   <section class="sec" id="mehendi" aria-labelledby="mehTitle">
     <div class="lanterns" aria-hidden="true">
       <svg class="lantern"><use href="#lantern"/></svg><svg class="lantern"><use href="#lantern"/></svg>
@@ -182,9 +232,9 @@ footer{background:var(--mag-deep);color:var(--rose);text-align:center;padding:26
     <p class="cue rv" style="margin-top:34px;color:var(--gold-hi)"><span>Dholki Night follows</span><i></i></p>
   </section>
 
-  <div class="bridge" aria-hidden="true"></div>
+  <div class="bridge mehendi-bridge" aria-hidden="true"></div>
 
-  <!-- 3 · DHOLKI -->
+  <!-- 4 · DHOLKI -->
   <section class="sec" id="dholki" aria-labelledby="dhTitle">
     <div class="garland" aria-hidden="true"></div>
     <svg class="dhol" viewBox="0 0 90 60" aria-hidden="true" style="margin-top:22px"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="14" cy="30" rx="9" ry="21"/><ellipse cx="76" cy="30" rx="9" ry="21"/><path d="M14 9Q45 18 76 9M14 51Q45 42 76 51"/><path d="M22 14L30 46M36 17L42 44M54 17L48 44M68 14L60 46" stroke-opacity=".55"/></g></svg>
@@ -209,9 +259,12 @@ var INVITE = {
   groom: 'Raihan Qureshi',
   bride: 'Namira Kalyani',
   shortNames: 'Raihan & Namira',
+  haldiDate: 'Wednesday, 16 December 2026',
+  haldiTime: '8:00 PM',
+  haldiVenue: 'At their Residence',
   dateLong: 'Wednesday, 16 December 2026',
   time: 'After 10:00 PM',
-  venue: 'Kalyaniwad, Khanpur, Ahmedabad'            // placeholder — replace with the actual venue
+  venue: 'At their Residence'            // placeholder — replace with the actual venue
 };
 /* =========================================================== */
 (function () {
@@ -221,7 +274,7 @@ var INVITE = {
   var opened = false;
 
   document.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = INVITE[el.getAttribute('data-k')] || ''; });
-  document.title = 'Mehendi & Dholki Night — ' + INVITE.shortNames;
+  document.title = 'Haldi, Mehendi & Dholki Nights — ' + INVITE.shortNames;
 
   // The invitation is inert (and scroll is locked) only while the envelope is showing.
   main.setAttribute('inert', '');
@@ -285,17 +338,26 @@ var INVITE = {
   btn.addEventListener('click', openEnvelope);   // native <button>: Enter / Space / touch all fire click
   btn.focus({ preventScroll: true });
 
-  var meh = $('#mehendi'), lan = $('.lanterns');
+  var haldi = $('#haldi'), meh = $('#mehendi'), lan = $('.lanterns');
   function initTransitions() {
-    if (reduce || !lan) return;
+    if (reduce) return;
     transitionReady.then(function () {
       if (window.gsap && window.ScrollTrigger) {
         gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.haldi-flower', {
+          scale: 0.65,
+          rotation: -16,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.16,
+          ease: 'back.out(1.3)',
+          scrollTrigger: { trigger: haldi, start: 'top 75%', once: true }
+        });
         gsap.to(lan, {
           opacity: 0.1,
           y: -20,
           ease: 'none',
-          scrollTrigger: { trigger: '.bridge', start: 'top 85%', end: 'bottom 20%', scrub: 0.5 }
+          scrollTrigger: { trigger: '.mehendi-bridge', start: 'top 85%', end: 'bottom 20%', scrub: 0.5 }
         });
         gsap.fromTo('.garland', { y: -14, opacity: 0.3 }, {
           y: 0,
